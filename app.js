@@ -1,113 +1,322 @@
-// ------------------ Recipe Data ------------------
-// Original data NEVER changes (important for functional programming)
-const recipes = [
-{ id: 1, title: &quot;Classic Spaghetti Carbonara&quot;, time: 25, difficulty: &quot;easy&quot;, description: &quot;A creamy
-Italian pasta dish.&quot;, category: &quot;pasta&quot; },
-{ id: 2, title: &quot;Chicken Tikka Masala&quot;, time: 45, difficulty: &quot;medium&quot;, description: &quot;Tender
-chicken in spiced sauce.&quot;, category: &quot;curry&quot; },
-{ id: 3, title: &quot;Homemade Croissants&quot;, time: 180, difficulty: &quot;hard&quot;, description: &quot;Buttery
-French pastries.&quot;, category: &quot;baking&quot; },
-{ id: 4, title: &quot;Greek Salad&quot;, time: 15, difficulty: &quot;easy&quot;, description: &quot;Fresh vegetables and
-feta.&quot;, category: &quot;salad&quot; },
-{ id: 5, title: &quot;Beef Wellington&quot;, time: 120, difficulty: &quot;hard&quot;, description: &quot;Beef wrapped in
-pastry.&quot;, category: &quot;meat&quot; },
-{ id: 6, title: &quot;Vegetable Stir Fry&quot;, time: 20, difficulty: &quot;easy&quot;, description: &quot;Quick mixed
-vegetables.&quot;, category: &quot;vegetarian&quot; },
+// ------------------ RecipeJS App (IIFE) ------------------
+const RecipeApp = (() => {
+  console.log("RecipeApp initializing...");
 
-{ id: 7, title: &quot;Pad Thai&quot;, time: 30, difficulty: &quot;medium&quot;, description: &quot;Thai noodles with
-sauce.&quot;, category: &quot;noodles&quot; },
-{ id: 8, title: &quot;Margherita Pizza&quot;, time: 60, difficulty: &quot;medium&quot;, description: &quot;Classic pizza.&quot;,
-category: &quot;pizza&quot; }
-];
+  // ------------------ Recipe Data ------------------
+  // Original data NEVER changes (functional programming)
+  const recipes = [
+    {
+      id: 1,
+      title: "Classic Spaghetti Carbonara",
+      time: 25,
+      difficulty: "easy",
+      description: "A creamy Italian pasta dish.",
+      category: "pasta",
+      ingredients: ["Spaghetti", "Eggs", "Parmesan", "Pancetta", "Black pepper"],
+      steps: [
+        "Boil pasta",
+        "Cook pancetta",
+        {
+          text: "Prepare sauce",
+          substeps: ["Beat eggs with parmesan", "Mix with pancetta"]
+        },
+        "Combine pasta with sauce",
+        "Serve hot"
+      ]
+    },
+    {
+      id: 2,
+      title: "Chicken Tikka Masala",
+      time: 45,
+      difficulty: "medium",
+      description: "Tender chicken in spiced sauce.",
+      category: "curry",
+      ingredients: ["Chicken", "Yogurt", "Garam masala", "Tomato puree", "Cream"],
+      steps: [
+        "Marinate chicken",
+        "Cook chicken in oven",
+        {
+          text: "Prepare sauce",
+          substeps: [
+            "Sauté onions and garlic",
+            "Add tomato puree",
+            "Add cream and spices"
+          ]
+        },
+        "Combine chicken with sauce",
+        "Garnish and serve"
+      ]
+    },
+    {
+      id: 3,
+      title: "Homemade Croissants",
+      time: 180,
+      difficulty: "hard",
+      description: "Buttery French pastries.",
+      category: "baking",
+      ingredients: ["Flour", "Butter", "Yeast", "Milk", "Sugar", "Salt"],
+      steps: [
+        "Prepare dough",
+        "Layer with butter",
+        {
+          text: "Fold dough multiple times",
+          substeps: ["First fold", "Second fold", "Third fold"]
+        },
+        "Shape croissants",
+        "Bake until golden"
+      ]
+    },
+    {
+      id: 4,
+      title: "Greek Salad",
+      time: 15,
+      difficulty: "easy",
+      description: "Fresh vegetables and feta.",
+      category: "salad",
+      ingredients: ["Tomatoes", "Cucumber", "Feta cheese", "Olives", "Olive oil"],
+      steps: [
+        "Chop vegetables",
+        "Mix vegetables in a bowl",
+        "Add feta and olives",
+        "Drizzle olive oil",
+        "Serve fresh"
+      ]
+    },
+    {
+      id: 5,
+      title: "Beef Wellington",
+      time: 120,
+      difficulty: "hard",
+      description: "Beef wrapped in pastry.",
+      category: "meat",
+      ingredients: ["Beef fillet", "Mushrooms", "Puff pastry", "Eggs", "Mustard"],
+      steps: [
+        "Sear beef fillet",
+        "Prepare mushroom duxelles",
+        "Wrap beef with pastry",
+        "Bake in oven",
+        "Rest and serve"
+      ]
+    },
+    {
+      id: 6,
+      title: "Vegetable Stir Fry",
+      time: 20,
+      difficulty: "easy",
+      description: "Quick mixed vegetables.",
+      category: "vegetarian",
+      ingredients: ["Broccoli", "Carrots", "Bell peppers", "Soy sauce", "Garlic"],
+      steps: [
+        "Chop vegetables",
+        "Heat pan with oil",
+        "Stir fry vegetables",
+        "Add soy sauce and seasoning",
+        "Serve hot"
+      ]
+    },
+    {
+      id: 7,
+      title: "Pad Thai",
+      time: 30,
+      difficulty: "medium",
+      description: "Thai noodles with sauce.",
+      category: "noodles",
+      ingredients: [
+        "Rice noodles",
+        "Tofu",
+        "Eggs",
+        "Tamarind paste",
+        "Peanuts"
+      ],
+      steps: [
+        "Soak noodles",
+        "Cook tofu and eggs",
+        {
+          text: "Prepare sauce",
+          substeps: [
+            "Mix tamarind paste",
+            "Add fish sauce",
+            "Add sugar"
+          ]
+        },
+        "Combine noodles with sauce",
+        "Garnish with peanuts and lime"
+      ]
+    },
+    {
+      id: 8,
+      title: "Margherita Pizza",
+      time: 60,
+      difficulty: "medium",
+      description: "Classic pizza.",
+      category: "pizza",
+      ingredients: [
+        "Pizza dough",
+        "Tomato sauce",
+        "Mozzarella",
+        "Basil",
+        "Olive oil"
+      ],
+      steps: [
+        "Prepare dough",
+        "Spread tomato sauce",
+        "Add mozzarella and basil",
+        "Bake in oven",
+        "Drizzle olive oil and serve"
+      ]
+    }
+  ];
 
-// ------------------ DOM Elements ------------------
-const recipeContainer = document.querySelector(&quot;#recipe-container&quot;);
-const filterButtons = document.querySelectorAll(&quot;.filters button&quot;);
-const sortButtons = document.querySelectorAll(&quot;.sorts button&quot;);
+  // ------------------ DOM Elements ------------------
+  const recipeContainer = document.querySelector("#recipe-container");
+  const filterButtons = document.querySelectorAll(".filters button");
+  const sortButtons = document.querySelectorAll(".sorts button");
 
-// ------------------ App State ------------------
-// State variables control what is shown
-let currentFilter = &quot;all&quot;;
-let currentSort = &quot;none&quot;;
+  // ------------------ App State ------------------
+  let currentFilter = "all";
+  let currentSort = "none";
 
-// ------------------ Pure Functions ------------------
+  // ------------------ Pure Functions ------------------
 
-// Creates HTML for ONE recipe card (pure function)
-const createRecipeCard = (recipe) =&gt; `
-&lt;div class=&quot;recipe-card&quot;&gt;
-&lt;h3&gt;${recipe.title}&lt;/h3&gt;
-&lt;p&gt;${recipe.time} min | ${recipe.difficulty}&lt;/p&gt;
-&lt;p&gt;${recipe.description}&lt;/p&gt;
-&lt;/div&gt;
+  // Recursive function to render steps
+  const renderSteps = (steps, level = 0) => {
+    let html = "<ol>";
 
-`;
+    steps.forEach(step => {
+      if (typeof step === "string") {
+        html += `<li style="margin-left:${level * 20}px">${step}</li>`;
+      } else {
+        html += `<li style="margin-left:${level * 20}px">${step.text}`;
+        html += renderSteps(step.substeps, level + 1);
+        html += "</li>";
+      }
+    });
 
-// Filters recipes based on current filter (pure)
-const filterRecipes = (recipes, filter) =&gt; {
-if (filter === &quot;all&quot;) return recipes;
+    html += "</ol>";
+    return html;
+  };
 
-if (filter === &quot;quick&quot;) {
-return recipes.filter(r =&gt; r.time &lt;= 30);
-}
+  // Create HTML for ONE recipe card
+  const createRecipeCard = recipe => `
+    <div class="recipe-card">
+      <h3>${recipe.title}</h3>
+      <p>${recipe.time} min | ${recipe.difficulty}</p>
+      <p>${recipe.description}</p>
 
-return recipes.filter(r =&gt; r.difficulty === filter);
-};
+      <button class="toggle-btn"
+        data-recipe-id="${recipe.id}"
+        data-toggle="steps">
+        Show Steps
+      </button>
 
-// Sorts recipes based on current sort (pure)
-const sortRecipes = (recipes, sortType) =&gt; {
-if (sortType === &quot;name&quot;) {
-return [...recipes].sort((a, b) =&gt; a.title.localeCompare(b.title));
-}
+      <button class="toggle-btn"
+        data-recipe-id="${recipe.id}"
+        data-toggle="ingredients">
+        Show Ingredients
+      </button>
 
-if (sortType === &quot;time&quot;) {
-return [...recipes].sort((a, b) =&gt; a.time - b.time);
-}
+      <div class="steps-container"
+        data-recipe-id="${recipe.id}"
+        style="display:none;">
+        ${renderSteps(recipe.steps)}
+      </div>
 
-return recipes; // default (no sorting)
+      <div class="ingredients-container"
+        data-recipe-id="${recipe.id}"
+        style="display:none;">
+        <ul>
+          ${recipe.ingredients.map(i => `<li>${i}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+  `;
 
-};
+  // Filter recipes
+  const filterRecipes = (recipes, filter) => {
+    if (filter === "all") return recipes;
+    if (filter === "quick") return recipes.filter(r => r.time <= 30);
+    return recipes.filter(r => r.difficulty === filter);
+  };
 
-// ------------------ Render ------------------
+  // Sort recipes
+  const sortRecipes = (recipes, sortType) => {
+    if (sortType === "name") {
+      return [...recipes].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    if (sortType === "time") {
+      return [...recipes].sort((a, b) => a.time - b.time);
+    }
+    return recipes;
+  };
 
-// Displays recipes on the page
-const renderRecipes = (recipesToRender) =&gt; {
-recipeContainer.innerHTML = recipesToRender
-.map(createRecipeCard)
-.join(&quot;&quot;);
-};
+  // ------------------ Render ------------------
+  const renderRecipes = recipesToRender => {
+    recipeContainer.innerHTML = recipesToRender
+      .map(createRecipeCard)
+      .join("");
+  };
 
-// ------------------ Update Display ------------------
-// Central function (VERY IMPORTANT FOR KALVIUM)
-const updateDisplay = () =&gt; {
-const filtered = filterRecipes(recipes, currentFilter);
-const sorted = sortRecipes(filtered, currentSort);
-renderRecipes(sorted);
-};
+  // ------------------ Update Display ------------------
+  const updateDisplay = () => {
+    const filtered = filterRecipes(recipes, currentFilter);
+    const sorted = sortRecipes(filtered, currentSort);
+    renderRecipes(sorted);
+  };
 
-// ------------------ Event Listeners ------------------
+  // ------------------ Event Handling ------------------
 
-// Filter buttons
-filterButtons.forEach(button =&gt; {
-button.addEventListener(&quot;click&quot;, () =&gt; {
+  // Toggle steps & ingredients (event delegation)
+  recipeContainer.addEventListener("click", e => {
+    if (!e.target.classList.contains("toggle-btn")) return;
 
-filterButtons.forEach(b =&gt; b.classList.remove(&quot;active&quot;));
-button.classList.add(&quot;active&quot;);
+    const button = e.target;
+    const recipeId = button.dataset.recipeId;
+    const type = button.dataset.toggle;
 
-currentFilter = button.dataset.filter;
-updateDisplay();
-});
-});
+    const container = document.querySelector(
+      `.${type}-container[data-recipe-id='${recipeId}']`
+    );
 
-// Sort buttons
-sortButtons.forEach(button =&gt; {
-button.addEventListener(&quot;click&quot;, () =&gt; {
-sortButtons.forEach(b =&gt; b.classList.remove(&quot;active&quot;));
-button.classList.add(&quot;active&quot;);
+    const isVisible = container.style.display === "block";
+    container.style.display = isVisible ? "none" : "block";
 
-currentSort = button.dataset.sort;
-updateDisplay();
-});
-});
+    button.textContent =
+      (isVisible ? "Show " : "Hide ") +
+      (type === "steps" ? "Steps" : "Ingredients");
+  });
 
-// ------------------ Initial Render ------------------
-updateDisplay();
+  // Filter buttons
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+
+      currentFilter = button.dataset.filter;
+      updateDisplay();
+    });
+  });
+
+  // Sort buttons
+  sortButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      sortButtons.forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+
+      currentSort = button.dataset.sort;
+      updateDisplay();
+    });
+  });
+
+  // ------------------ Initialize App ------------------
+  const init = () => {
+    console.log("RecipeApp ready!");
+    updateDisplay();
+  };
+
+  return {
+    init
+  };
+})();
+
+// Initialize the Recipe App
+RecipeApp.init();
